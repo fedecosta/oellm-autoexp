@@ -33,10 +33,15 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+    
     parser = argparse.ArgumentParser(description=__doc__)
+    
     parser.add_argument("--config-name", default="autoexp")
+
     parser.add_argument("--config-path", default=None)
+
     parser.add_argument("-C", "--config-dir", type=Path, default=Path("config"))
+
     parser.add_argument(
         "--dry-run", action="store_true", help="Plan and render without submitting jobs"
     )
@@ -212,7 +217,12 @@ def _parse_subset(spec: str | None) -> set[int]:
 
 
 def main(argv: list[str] | None = None) -> None:
+    
     args = parse_args(argv)
+    from pprint import pprint
+    print(f"[DEBUG]: args:")
+    pprint(args.__dict__, width=120)
+    
     configure_logging(not args.no_verbose, args.debug)
 
     config_dir = Path(args.config_dir)
@@ -241,8 +251,15 @@ def main(argv: list[str] | None = None) -> None:
         overrides=overrides,
         monitor_state_dir=str(args.monitor_state_dir),
     )
-    root = load_config_reference(config_setup=config_setup)
+    print(f"[DEBUG]: config_setup:")
+    #import logging
+    #LOGGER = logging.getLogger(__file__)
+    pprint(config_setup.__dict__, width=120)
 
+    root = load_config_reference(config_setup=config_setup)
+    print(f"[DEBUG]: root:")
+    pprint(root.__dict__, width=120)
+    
     try:
         subset_indices = _parse_subset(args.array_subset)
     except ValueError as exc:
@@ -317,7 +334,7 @@ def main(argv: list[str] | None = None) -> None:
     if args.no_monitor or args.submit_and_exit:
         res.loop.observe_once()
         exit(0)
-
+   
     run_loop(res.loop)
 
 

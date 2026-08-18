@@ -230,6 +230,8 @@ sync_to_jupiter.sh
 sync_to_leonardo.sh
 slurm_jupiter.sh
 slurm_juwels.sh
+use_env.sh
+oellm_env.sh
 logs/
 output/
 dump/

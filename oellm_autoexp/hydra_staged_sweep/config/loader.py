@@ -82,10 +82,12 @@ def load_hydra_config(
     with initialize_config_dir(version_base=None, config_dir=str(config_dir)):
         cfg = compose(config_name=config_name, overrides=overrides)
 
+    
     data = OmegaConf.to_container(cfg, resolve=True)  # type: ignore[return-value]
     if not isinstance(data, Mapping):
         raise ConfigLoaderError(f"Hydra config {config_name} did not produce a mapping")
 
+    
     return _parse_root(data, config_class, str(config_name), str(config_dir))
 
 
@@ -96,6 +98,8 @@ def load_config_reference(
     overrides: Iterable[str] | None = None,
     config_class: type[T] = schema.StagedSweepRoot,
 ) -> T:
+    
+    
     if config_name is None and config_path:
         path = Path(config_path)
         if overrides:
@@ -133,6 +137,7 @@ def load_config_reference(
             return _parse_root(data, config_class, str(path), str(path.parent))
         else:
             return load_config(path, config_class=config_class)
+    
     return load_hydra_config(config_name, config_dir, overrides, config_class=config_class)
 
 

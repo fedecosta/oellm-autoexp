@@ -79,6 +79,7 @@ def load_config_reference(
         overrides=config_setup.overrides,
         config_class=config_class,
     )
+    
 
     return root
 
